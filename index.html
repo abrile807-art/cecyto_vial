@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plataforma educativa de seguridad y reglamento vial para Villa Victoria.">
+<title>CECyTO Vial | Conduce con responsabilidad</title>
+<style>
+:root{--navy:#14233e;--blue:#315efb;--lime:#c9f36b;--ink:#17243a;--muted:#65738a;--paper:#f5f7fc;--line:#e3e9f3;--green:#16865b;--red:#d64c4c;--shadow:0 18px 45px #17243a12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;white-space:nowrap}
+.brand-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;color:#fff;background:linear-gradient(145deg,var(--blue),#203fc1);font-size:23px}
+.brand span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{padding:9px 11px;border-radius:9px;font-size:13px;font-weight:700;color:#4e5b70}
+nav a:hover,nav a.active{background:#edf1ff;color:var(--blue)}
+.menu-btn{display:none;border:0;background:#edf1ff;color:var(--navy);border-radius:10px;padding:9px 12px;font-weight:bold}
+.hero{padding:78px 7% 68px;background:radial-gradient(circle at 80% 20%,#dfe7ff 0,transparent 32%),linear-gradient(130deg,#f3f6ff,#fff 60%,#f0f8e9);display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e6edff;color:var(--blue);padding:8px 12px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.hero h1{font-size:clamp(38px,5.3vw,68px);line-height:1.05;letter-spacing:-2px;margin:21px 0}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:590px;color:var(--muted);font-size:16px;margin-bottom:25px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 8px 18px #315efb26}
+.btn:hover{transform:translateY(-2px);background:#2449df}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.dark{background:var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-art{min-height:340px;display:grid;place-items:center;position:relative}
+.road-card{width:min(100%,390px);padding:30px;border:1px solid #ffffffd9;border-radius:28px;background:#ffffffc9;box-shadow:0 25px 70px #263e6c20;text-align:center;position:relative}
+.traffic-light{width:83px;padding:11px 0;margin:0 auto 20px;border-radius:27px;background:#202b3e;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 10px 20px #14233e26}
+.light{height:34px;width:34px;border-radius:50%;box-shadow:inset 0 3px 5px #0002}
+.light.red{background:#ff5d5d}
+.light.yellow{background:#ffd04d}
+.light.green{background:#58d889}
+.car{font-size:68px;margin:10px}
+.road-card h2{font-size:23px;margin:4px}
+.road-card p{font-size:13px;margin:4px;color:var(--muted)}
+.floating{position:absolute;background:white;padding:12px 15px;border-radius:14px;box-shadow:var(--shadow);font-weight:800;font-size:13px}
+.float-a{top:28px;left:0}
+.float-b{bottom:30px;right:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;background:var(--navy);color:white;padding:24px 7%}
+.stat{display:flex;align-items:center;gap:12px}
+.stat strong{font-size:26px;color:var(--lime)}
+.stat span{font-size:12px;color:#d3dcec}
+.section{padding:75px 7%}
+.section-head{max-width:750px;margin-bottom:28px}
+.section h2,.registration h2{font-size:clamp(29px,4vw,43px);line-height:1.15;margin:13px 0}
+.section-head p,.section-intro{color:var(--muted);max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{padding:24px;border:1px solid var(--line);border-radius:19px;background:white;box-shadow:0 8px 28px #17243a08;transition:.22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-icon{height:54px;width:54px;display:grid;place-items:center;border-radius:16px;background:#eaf0ff;font-size:28px;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+.tint-blue{background:#f0f4ff}
+.tint-yellow{background:#fff7df}
+.tint-green{background:#eef9e9}
+.tint-purple{background:#f4edff}
+.dark-section{background:var(--navy);color:white}
+.dark-section .eyebrow{background:#26395a;color:var(--lime)}
+.dark-section .section-head p,.dark-section .section-intro{color:#c2cede}
+.search-wrap{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.search{flex:1;min-width:230px;max-width:580px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;outline:none;background:white;color:var(--ink)}
+.search:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb19;outline:none}
+.filter{padding:13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.infractions .card{background:#1d304f;border-color:#344763;color:white}
+.infractions .card p{color:#c4d0e0}
+.category{display:inline-block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin-bottom:8px}
+.recommendation{margin-top:13px;padding-top:12px;border-top:1px solid #40516b;font-size:13px;color:#e4ebf5}
+.empty{padding:25px;border:1px dashed #74839a;border-radius:14px;color:#d4dceb}
+.quiz-area{background:var(--paper)}
+.quiz-panel{max-width:760px;padding:30px;background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-top:28px}
+.progress-track{height:8px;background:#e8edf6;border-radius:20px;overflow:hidden;margin-bottom:22px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#7c91ff);transition:width .25s}
+.question-count{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:.6px}
+.question-text{font-size:23px;line-height:1.35;margin:12px 0 18px}
+.answers{display:grid;gap:10px}
+.answer{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;color:var(--ink);transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--blue);background:#f5f7ff}
+.answer.correct{border-color:#56b979;background:#eaf8ef}
+.answer.wrong{border-color:#df7777;background:#fff0f0}
+.answer:disabled{cursor:default}
+.feedback{margin:14px 0;font-size:14px;color:var(--muted);min-height:22px}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result{padding:20px;background:#f0f4ff;border-radius:15px;margin-top:18px}
+.result-score{font-size:42px;color:var(--blue);font-weight:900}
+.hidden{display:none!important}
+.registration{padding:72px 7%;display:grid;grid-template-columns:1fr .85fr;gap:40px;align-items:center;background:linear-gradient(130deg,#edf1ff,#f7faed)}
+.registration p{color:var(--muted)}
+.form-box{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.form-box label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px}
+.form-box input,.form-box select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white}
+.form-box .btn{width:100%;margin-top:18px}
+.message{font-size:13px;margin-top:12px;min-height:20px}
+.records{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.records h3{font-size:16px;margin-bottom:8px}
+.record-item{font-size:13px;padding:8px 0;border-bottom:1px solid #edf0f5;color:var(--muted);overflow-wrap:anywhere}
+.map-panel{background:#f1f4ff;border-radius:20px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.map-panel p{color:var(--muted);max-width:600px}
+.map-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.notice{font-size:12px;color:var(--muted);margin-top:16px}
+.footer{background:#101c31;color:#d4deec;padding:30px 7%;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.footer p{font-size:12px;color:#aebbd0}
+.footer a{color:var(--lime);font-weight:bold;font-size:13px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:100;background:var(--navy);color:white;padding:14px 18px;border-radius:13px;box-shadow:var(--shadow);max-width:330px}
+.small-note{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:300px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.registration{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{padding:10px 5%}.menu-btn{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:11px}.hero{padding:48px 6%}.hero h1{letter-spacing:-1px}.hero-art{min-height:280px}.floating{font-size:11px}.stats{padding:20px 6%;gap:16px}.stat strong{font-size:22px}.stat span{font-size:11px}.section{padding:55px 6%}.cards{grid-template-columns:1fr}.quiz-panel{padding:20px}.question-text{font-size:20px}.registration{padding:55px 6%}.footer{padding:25px 6%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#inicio"><span class="brand-icon">🚦</span><span style="color:var(--ink)">CECyTO <span>Vial</span></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Abrir menú">☰ Menú</button>
+  <nav id="mainNav" aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a><a href="#reglamento">Reglamento</a><a href="#faltas">Faltas viales</a><a href="#cuestionario">Cuestionario</a><a href="#registro">Registro</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <span class="eyebrow">📍 VILLA VICTORIA · EDUCACIÓN VIAL</span>
+    <h1>En el camino,<br><span>tu decisión</span><br>hace la diferencia.</h1>
+    <p>Aprende las normas de tránsito, identifica las faltas viales y practica decisiones responsables para cuidar tu vida y la de los demás.</p>
+    <div class="actions"><a class="btn" href="#cuestionario">Comenzar cuestionario →</a><a class="btn secondary" href="#reglamento">Explorar reglamento</a></div>
+  </div>
+  <div class="hero-art">
+    <div class="floating float-a">🛡️ Seguridad para todos</div>
+    <div class="road-card">
+      <div class="traffic-light"><span class="light red"></span><span class="light yellow"></span><span class="light green"></span></div>
+      <div class="car">🚘</div><h2>Tu seguridad importa</h2><p>Respeta las señales. Comparte el camino.</p>
+    </div>
+    <div class="floating float-b">🚸 Respeta al peatón</div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>01</strong><span>Aprende las normas</span></div>
+  <div class="stat"><strong>02</strong><span>Reconoce las faltas</span></div>
+  <div class="stat"><strong>03</strong><span>Evalúa tus conocimientos</span></div>
+  <div class="stat"><strong>04</strong><span>Conduce responsablemente</span></div>
+</div>
+
+<section class="section" id="reglamento">
+  <div class="section-head">
+    <span class="eyebrow">APRENDE Y PREVIENE</span>
+    <h2>Reglamento vial</h2>
+    <p>La educación vial promueve el respeto entre conductores, pasajeros, ciclistas y peatones. Estas recomendaciones son informativas; consulta las normas oficiales vigentes para conocer las obligaciones específicas.</p>
+  </div>
+  <div class="cards">
+    <article class="card tint-blue"><div class="card-icon">🚦</div><h3>Respeta las señales</h3><p>Obedece semáforos, señales de alto y señalamientos de tránsito. Reduce la velocidad cuando las condiciones lo requieran.</p></article>
+    <article class="card tint-yellow"><div class="card-icon">📵</div><h3>Evita distracciones</h3><p>No manipules el teléfono mientras conduces. Si necesitas utilizarlo, detente primero en un lugar permitido y seguro.</p></article>
+    <article class="card tint-green"><div class="card-icon">🛡️</div><h3>Usa protección</h3><p>Utiliza correctamente el cinturón de seguridad y los sistemas de retención adecuados para cada pasajero.</p></article>
+    <article class="card tint-purple"><div class="card-icon">🚸</div><h3>Cuida a los peatones</h3><p>Presta atención a los cruces, escuelas y zonas concurridas. Cede el paso cuando corresponda.</p></article>
+    <article class="card tint-yellow"><div class="card-icon">↔️</div><h3>Señaliza maniobras</h3><p>Revisa espejos y puntos ciegos, utiliza las direccionales y cambia de carril solo cuando sea seguro.</p></article>
+    <article class="card tint-blue"><div class="card-icon">🍃</div><h3>Conduce descansado</h3><p>No conduzcas bajo los efectos del alcohol u otras sustancias que afecten tus reflejos, ni cuando estés demasiado cansado.</p></article>
+  </div>
+</section>
+
+<section class="section dark-section" id="faltas">
+  <div class="section-head">
+    <span class="eyebrow">IDENTIFICA Y PREVIENE</span>
+    <h2>Faltas viales frecuentes</h2>
+    <p class="section-intro">Explora ejemplos educativos de conductas riesgosas y recomendaciones para prevenirlas. La clasificación legal y las sanciones dependen del reglamento vigente.</p>
+  </div>
+  <div class="search-wrap">
+    <input class="search" id="searchInfractions" type="search" placeholder="🔎 Buscar por falta, categoría o palabra..." aria-label="Buscar faltas viales">
+    <select class="filter" id="categoryFilter" aria-label="Filtrar por categoría">
+      <option value="">Todas las categorías</option><option>Seguridad</option><option>Distracción</option><option>Señalización</option><option>Conducción</option><option>Estacionamiento</option>
+    </select>
+  </div>
+  <p id="resultCount" class="small-note" aria-live="polite"></p>
+  <div class="cards infractions" id="infractionsGrid"></div>
+</section>
+
+<section class="section quiz-area" id="cuestionario">
+  <div class="section-head">
+    <span class="eyebrow">PON A PRUEBA TUS CONOCIMIENTOS</span>
+    <h2>Reto de seguridad vial</h2>
+    <p>Responde las preguntas, revisa las explicaciones y descubre tu puntuación. Puedes repetir el cuestionario para practicar.</p>
+  </div>
+  <div class="quiz-panel">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="question-count" id="questionCounter">Preparando preguntas...</p>
+    <h3 class="question-text" id="questionText">Cargando cuestionario…</h3>
+    <div class="answers" id="answerOptions"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="quiz-footer"><span class="small-note" id="quizHint">Selecciona una respuesta para continuar.</span><button class="btn" id="nextQuestion" disabled>Siguiente pregunta →</button></div>
+    <div id="quizResult" class="result hidden" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="registration" id="registro">
+  <div>
+    <span class="eyebrow">PARTICIPA EN CECyTO VIAL</span>
+    <h2>La seguridad vial la hacemos entre todos.</h2>
+    <p>Registra tu nombre y correo para identificar tus resultados en este navegador. No se envían los datos a un servidor.</p>
+    <p class="notice">Privacidad: este proyecto escolar guarda información localmente en el navegador de este dispositivo. No escribas datos sensibles.</p>
+    <div class="map-panel" style="margin-top:22px">
+      <div><h3>📍 Villa Victoria</h3><p>Consulta en Google Maps ubicaciones y centros de salud cercanos. Verifica direcciones y horarios antes de acudir.</p></div>
+      <a class="btn" href="https://www.google.com/maps/search/centros+de+salud+Villa+Victoria+Estado+de+M%C3%A9xico" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>
+    </div>
+  </div>
+  <form class="form-box" id="registrationForm">
+    <h3>Registro de participante</h3>
+    <label for="nombre">Nombre</label><input id="nombre" name="nombre" maxlength="100" required placeholder="Escribe tu nombre">
+    <label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" maxlength="150" required placeholder="correo@ejemplo.com">
+    <label for="rol">Participas como</label>
+    <select id="rol" name="rol"><option value="Estudiante">Estudiante</option><option value="Usuario">Usuario</option><option value="Docente">Docente</option></select>
+    <button class="btn dark" type="submit">Guardar registro ✓</button>
+    <p class="message" id="registrationMessage" aria-live="polite"></p>
+    <div class="records"><h3>Registro local</h3><div id="savedUsers" class="small-note">Aún no hay registros en este navegador.</div><button class="btn secondary" id="clearUsers" type="button" style="margin-top:12px">Borrar registros locales</button></div>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <div><a class="brand" href="#inicio"><span class="brand-icon">🚦</span><span style="color:white">CECyTO <span>Vial</span></span></a><p style="margin-top:9px">Proyecto Laboral · Construye aplicaciones web · Villa Victoria</p></div>
+  <p>Material educativo de prevención vial.</p><a href="#inicio">Volver arriba ↑</a>
+</footer>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script>
+const $ = selector => document.querySelector(selector);
+
+const infracciones = [
+{nombre:"Exceso de velocidad",categoria:"Conducción",descripcion:"Conducir por encima del límite señalado puede reducir el tiempo para reaccionar y aumentar la gravedad de un accidente.",recomendacion:"Respeta los límites indicados y ajusta la velocidad a las condiciones del camino."},
+{nombre:"No usar cinturón de seguridad",categoria:"Seguridad",descripcion:"Viajar sin cinturón aumenta el riesgo de lesiones en una colisión o frenado repentino.",recomendacion:"Colócate el cinturón correctamente antes de iniciar el viaje."},
+{nombre:"Usar el teléfono al conducir",categoria:"Distracción",descripcion:"Manipular el teléfono desvía la atención visual, manual y mental del camino.",recomendacion:"Guarda el teléfono y detente en un sitio seguro y permitido si necesitas usarlo."},
+{nombre:"No respetar el semáforo",categoria:"Señalización",descripcion:"Ignorar una luz roja puede provocar conflictos y accidentes en los cruces.",recomendacion:"Obedece las señales y detente cuando la luz lo indique."},
+{nombre:"Estacionarse en lugar prohibido",categoria:"Estacionamiento",descripcion:"Estacionarse en zonas restringidas puede bloquear accesos, rampas o la visibilidad.",recomendacion:"Busca un espacio autorizado y no bloquees pasos peatonales ni accesos."},
+{nombre:"No ceder el paso al peatón",categoria:"Seguridad",descripcion:"No respetar un cruce peatonal expone a las personas a un riesgo evitable.",recomendacion:"Reduce la velocidad, observa los cruces y permite el paso cuando corresponda."},
+{nombre:"No utilizar direccionales",categoria:"Señalización",descripcion:"No comunicar un giro o cambio de carril dificulta que otros anticipen la maniobra.",recomendacion:"Señaliza con anticipación y verifica que el movimiento sea seguro."},
+{nombre:"Conducir bajo efectos del alcohol",categoria:"Conducción",descripcion:"El alcohol afecta los reflejos, la coordinación y la capacidad de tomar decisiones.",recomendacion:"Si has consumido alcohol, no conduzcas; busca un traslado seguro."},
+{nombre:"No respetar una señal de alto",categoria:"Señalización",descripcion:"Pasar un cruce sin detenerse ni verificar puede ocasionar una colisión.",recomendacion:"Detente donde corresponda y revisa el cruce antes de continuar."},
+{nombre:"No mantener distancia",categoria:"Conducción",descripcion:"Circular demasiado cerca del vehículo de enfrente reduce el tiempo disponible para reaccionar.",recomendacion:"Conserva distancia suficiente y auméntala con lluvia o poca visibilidad."}
+];
+
+const preguntas = [
+{pregunta:"¿Qué debes hacer ante una luz roja del semáforo?",opciones:["Acelerar para pasar rápido","Detenerte antes del cruce","Tocar el claxon para avisar"],correcta:1,explicacion:"La luz roja indica detenerse. Respeta el semáforo y las indicaciones del personal autorizado."},
+{pregunta:"Si necesitas consultar tu teléfono mientras conduces, ¿qué es lo más seguro?",opciones:["Mirarlo rápidamente","Sostenerlo con una mano","Detenerte en un lugar seguro y permitido"],correcta:2,explicacion:"Evitar distracciones permite mantener la atención en el camino."},
+{pregunta:"¿Para qué sirve el cinturón de seguridad?",opciones:["Ayuda a reducir el riesgo de lesiones","Solo sirve para evitar multas","Solo es necesario en carretera"],correcta:0,explicacion:"El cinturón ayuda a proteger a los ocupantes y debe utilizarse correctamente."},
+{pregunta:"¿Qué debes hacer al aproximarte a un cruce peatonal?",opciones:["Aumentar la velocidad","Observar y permitir el cruce cuando corresponda","Usar el claxon para que se apuren"],correcta:1,explicacion:"Presta atención a los peatones y respeta la prioridad de paso establecida."},
+{pregunta:"Antes de cambiar de carril debes…",opciones:["Girar de inmediato","Confiar solo en el claxon","Revisar espejos y puntos ciegos, señalizar y comprobar que sea seguro"],correcta:2,explicacion:"Revisar el entorno y señalizar ayuda a evitar choques y maniobras inesperadas."},
+{pregunta:"¿Qué debes hacer si has consumido alcohol?",opciones:["Conducir despacio","No conducir y buscar un traslado seguro","Abrir la ventana para despejarte"],correcta:1,explicacion:"El alcohol afecta los reflejos y el juicio. La opción segura es no conducir."},
+{pregunta:"¿Qué significa una señal de alto?",opciones:["Debes detenerte y revisar antes de continuar","Solo debes bajar un poco la velocidad","Puedes seguir si no escuchas otros vehículos"],correcta:0,explicacion:"Detente donde corresponda y verifica que el cruce esté despejado."},
+{pregunta:"¿Cómo debes actuar cerca de una escuela?",opciones:["Usar el teléfono para avisar que llegaste","Mantener la velocidad habitual sin observar","Reducir la velocidad y estar atento a peatones"],correcta:2,explicacion:"En zonas escolares puede haber niñas, niños y peatones cruzando."},
+{pregunta:"¿Qué debes hacer si llueve intensamente?",opciones:["Aumentar la velocidad para llegar pronto","Reducir la velocidad y aumentar la distancia de seguridad","Frenar bruscamente en cada charco"],correcta:1,explicacion:"La lluvia puede reducir la visibilidad y el agarre de las llantas."},
+{pregunta:"¿Por qué debes usar las direccionales?",opciones:["Para comunicar tus maniobras a los demás","Para pedir que te cedan siempre el paso","Solo para conducir de noche"],correcta:0,explicacion:"Las direccionales advierten tus intenciones, pero no sustituyen revisar que la maniobra sea segura."}
+];
+
+let indice=0, aciertos=0, respondida=false, nombreUsuario="Visitante", toastTimer;
+
+function escapar(texto){
+ return String(texto??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+function mostrarToast(texto){
+ const t=$("#toast");
+ t.textContent=texto;
+ t.classList.remove("hidden");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.add("hidden"),3200);
+}
+
+function mostrarInfracciones(lista){
+ const grid=$("#infractionsGrid");
+ $("#resultCount").textContent=`${lista.length} falta(s) encontrada(s)`;
+ if(!lista.length){
+  grid.innerHTML='<div class="empty">No se encontraron faltas. Prueba con otra palabra o categoría.</div>';
+  return;
+ }
+ grid.innerHTML=lista.map(f=>`
+  <article class="card">
+   <span class="category">${escapar(f.categoria)}</span>
+   <h3>${escapar(f.nombre)}</h3>
+   <p>${escapar(f.descripcion)}</p>
+   <div class="recommendation"><strong>Prevención:</strong> ${escapar(f.recomendacion)}</div>
+  </article>`).join("");
+}
+
+function filtrarInfracciones(){
+ const texto=$("#searchInfractions").value.trim().toLocaleLowerCase("es");
+ const categoria=$("#categoryFilter").value;
+ mostrarInfracciones(infracciones.filter(f=>
+  (!categoria||f.categoria===categoria)&&
+  [f.nombre,f.categoria,f.descripcion,f.recomendacion]
+   .join(" ").toLocaleLowerCase("es").includes(texto)
+ ));
+}
+
+$("#searchInfractions").addEventListener("input",filtrarInfracciones);
+$("#categoryFilter").addEventListener("change",filtrarInfracciones);
+
+function mostrarPregunta(){
+ respondida=false;
+ const p=preguntas[indice];
+ $("#questionCounter").textContent=`PREGUNTA ${indice+1} DE ${preguntas.length}`;
+ $("#progressFill").style.width=`${indice/preguntas.length*100}%`;
+ $("#questionText").textContent=p.pregunta;
+ $("#feedback").textContent="";
+ $("#nextQuestion").disabled=true;
+ $("#nextQuestion").textContent=indice===preguntas.length-1?"Ver resultado →":"Siguiente pregunta →";
+ $("#answerOptions").innerHTML=p.opciones.map((o,i)=>
+  `<button class="answer" type="button" data-answer="${i}">${String.fromCharCode(65+i)}. ${escapar(o)}</button>`
+ ).join("");
+ document.querySelectorAll(".answer").forEach(b=>
+  b.addEventListener("click",()=>responder(Number(b.dataset.answer)))
+ );
+ $("#quizResult").classList.add("hidden");
+ $("#questionText").classList.remove("hidden");
+ $("#answerOptions").classList.remove("hidden");
+ $("#feedback").classList.remove("hidden");
+ $("#nextQuestion").classList.remove("hidden");
+}
+
+function responder(eleccion){
+ if(respondida)return;
+ respondida=true;
+ const p=preguntas[indice], correcta=p.correcta, ok=eleccion===correcta;
+ if(ok)aciertos++;
+ document.querySelectorAll(".answer").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===correcta)b.classList.add("correct");
+  else if(i===eleccion)b.classList.add("wrong");
+ });
+ $("#feedback").textContent=`${ok?"¡Respuesta correcta!":"Respuesta incorrecta."} ${p.explicacion}`;
+ $("#nextQuestion").disabled=false;
+ $("#quizHint").textContent=ok?"¡Bien hecho! Continúa.":"Revisa la explicación y continúa.";
+}
+
+function guardarResultadoLocal(resultado){
+ try{
+  const lista=JSON.parse(localStorage.getItem("cecytoVialResultados")||"[]");
+  lista.unshift(resultado);
+  localStorage.setItem("cecytoVialResultados",JSON.stringify(lista.slice(0,30)));
+ }catch(e){}
+}
+
+$("#nextQuestion").addEventListener("click",()=>{
+ if(!respondida)return;
+ if(indice<preguntas.length-1){
+  indice++;
+  mostrarPregunta();
+  return;
+ }
+ const porcentaje=Math.round(aciertos/preguntas.length*100);
+ const resultado={nombre:nombreUsuario,aciertos,total:preguntas.length,porcentaje,fecha:new Date().toLocaleString("es-MX")};
+ guardarResultadoLocal(resultado);
+ $("#progressFill").style.width="100%";
+ $("#questionText").classList.add("hidden");
+ $("#answerOptions").classList.add("hidden");
+ $("#feedback").classList.add("hidden");
+ $("#nextQuestion").classList.add("hidden");
+ const panel=$("#quizResult");
+ panel.classList.remove("hidden");
+ panel.innerHTML=`
+  <div class="result-score">${porcentaje}%</div>
+  <h3>${porcentaje>=80?"¡Excelente trabajo!":"¡Sigue practicando!"}</h3>
+  <p>Obtuviste <strong>${aciertos} de ${preguntas.length}</strong> respuestas correctas.</p>
+  <p>${porcentaje>=80?"Demuestras buenos conocimientos básicos de seguridad vial.":"Repasa el reglamento y vuelve a intentarlo para reforzar lo aprendido."}</p>
+  <button class="btn" id="restartQuiz" type="button" style="margin-top:14px">Volver a intentar ↻</button>`;
+ $("#restartQuiz").addEventListener("click",reiniciarCuestionario);
+ mostrarToast("Resultado guardado en este navegador.");
+});
+
+function reiniciarCuestionario(){
+ indice=0;
+ aciertos=0;
+ mostrarPregunta();
+ $("#quizHint").textContent="Selecciona una respuesta para continuar.";
+}
+
+function obtenerUsuarios(){
+ try{return JSON.parse(localStorage.getItem("cecytoVialUsuarios")||"[]");}
+ catch(e){return[];}
+}
+
+function renderUsuarios(){
+ const usuarios=obtenerUsuarios(),contenedor=$("#savedUsers");
+ if(!usuarios.length){
+  contenedor.textContent="Aún no hay registros en este navegador.";
+  return;
+ }
+ contenedor.innerHTML=usuarios.map(u=>`
+  <div class="record-item">
+   <strong>${escapar(u.nombre)}</strong> · ${escapar(u.rol)}<br>
+   ${escapar(u.correo)}<br><span>${escapar(u.fecha)}</span>
+  </div>`).join("");
+}
+
+$("#registrationForm").addEventListener("submit",evento=>{
+ evento.preventDefault();
+ const nombre=$("#nombre").value.trim();
+ const correo=$("#correo").value.trim().toLowerCase();
+ const rol=$("#rol").value;
+ const mensaje=$("#registrationMessage");
+ if(!nombre||!correo){
+  mensaje.textContent="Completa los campos solicitados.";
+  return;
+ }
+ const usuarios=obtenerUsuarios();
+ if(usuarios.some(u=>u.correo===correo)){
+  mensaje.textContent="Este correo ya está registrado en este navegador.";
+  mensaje.style.color="var(--red)";
+  return;
+ }
+ const usuario={nombre,correo,rol,fecha:new Date().toLocaleString("es-MX")};
+ try{
+  usuarios.unshift(usuario);
+  localStorage.setItem("cecytoVialUsuarios",JSON.stringify(usuarios.slice(0,50)));
+  nombreUsuario=nombre;
+  mensaje.textContent="¡Registro guardado correctamente en este navegador!";
+  mensaje.style.color="var(--green)";
+  renderUsuarios();
+  mostrarToast("¡Registro completado!");
+ }catch(e){
+  mensaje.textContent="El navegador no permitió guardar el registro. Revisa su configuración.";
+  mensaje.style.color="var(--red)";
+ }
+});
+
+$("#clearUsers").addEventListener("click",()=>{
+ if(!obtenerUsuarios().length){
+  mostrarToast("No hay registros que borrar.");
+  return;
+ }
+ if(confirm("¿Seguro que quieres borrar los registros locales de este navegador?")){
+  localStorage.removeItem("cecytoVialUsuarios");
+  renderUsuarios();
+  $("#registrationMessage").textContent="Se borraron los registros locales.";
+ }
+});
+
+$("#menuBtn").addEventListener("click",()=>{
+ const nav=$("#mainNav"),abierto=nav.classList.toggle("open");
+ $("#menuBtn").setAttribute("aria-expanded",String(abierto));
+});
+
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{
+ $("#mainNav").classList.remove("open");
+ $("#menuBtn").setAttribute("aria-expanded","false");
+}));
+
+mostrarInfracciones(infracciones);
+mostrarPregunta();
+renderUsuarios();
+</script>
+</body>
+</html>
